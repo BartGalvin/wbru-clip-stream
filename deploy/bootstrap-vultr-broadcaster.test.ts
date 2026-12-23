@@ -4,8 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 
-const renderer = join(process.cwd(), 'deploy/broadcaster/render-template.sh');
-const templates = join(process.cwd(), 'deploy/broadcaster/templates');
+const templates = join(import.meta.dirname, 'broadcaster/templates');
 const installRoots: string[] = [];
 
 afterEach(() => {
@@ -26,10 +25,7 @@ function installTemplate(
   execFileSync(
     '/bin/bash',
     [
-      '-c',
-      'source "$1"; shift; install_broadcaster_template "$@"',
-      'broadcaster-template-test',
-      renderer,
+      join(import.meta.dirname, 'broadcaster/render-template.sh'),
       join(templates, name),
       destination,
       mode,

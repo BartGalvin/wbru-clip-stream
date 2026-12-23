@@ -75,3 +75,7 @@ install_broadcaster_template() (
     install -m "${mode}" "${rendered_file}" "${destination}"
   fi
 )
+
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+  install_broadcaster_template "$@"
+fi
